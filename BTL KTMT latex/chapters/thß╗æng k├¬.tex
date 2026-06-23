@@ -1,0 +1,27 @@
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{graphics/statistics-screenshot.png}
+  \caption{Thống kê số liệu chương trình}
+\end{figure}
+Dựa trên mã nguồn Assembly đã hiện thực, dưới đây là bảng thống kê ước lượng các loại lệnh (instruction types) đã được sử dụng trong chương trình:
+
+\begin{table}[H]
+    \centering
+    \caption{Thống kê loại lệnh sử dụng trong chương trình}
+    \vspace{0.2cm}
+    \begin{tabular}{|m{3cm}|m{8cm}|m{3cm}|}
+        \hline
+        \textbf{Loại lệnh (Type)} & \textbf{Các lệnh được sử dụng} & \textbf{Chức năng chính} \\
+        \hline
+        \textbf{R-Type} & \texttt{add, sub, and, or, sll, srl, addu, sltu, nor, xor, jr} & Tính toán số học, luận lý, dịch bit và nhảy hồi quy. \\
+        \hline
+        \textbf{I-Type} & \texttt{addi, addiu, andi, sltiu, lw, sw, beq, bne, bgez, beqz} (bao gồm pseudo-instructions) & Nạp/Lưu dữ liệu bộ nhớ, rẽ nhánh có điều kiện, tính toán với hằng số. \\
+        \hline
+        \textbf{J-Type} & \texttt{j, jal} & Nhảy không điều kiện và gọi hàm. \\
+        \hline
+        \textbf{System Call} & \texttt{syscall} (cùng các lệnh gán \texttt{li, la, move}) & Giao tiếp I/O: đọc file, in string, in số nguyên, kết thúc chương trình. \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Tổng số lệnh tĩnh (Static Instruction Count):} Chương trình gồm khoảng 80-90 lệnh (bao gồm cả hàm \texttt{main} và hàm \texttt{multiply\_signed}). Tuy nhiên, khi thực thi thực tế (Dynamic Instruction Count), do chương trình có chứa vòng lặp ms_loop chạy 32 lần, tổng số lệnh động đo được qua công cụ Instruction Statistics của MARS là 438 lệnh. Vòng lặp chính \texttt{ms\_loop} chứa khoảng 18 lệnh xử lý cốt lõi.

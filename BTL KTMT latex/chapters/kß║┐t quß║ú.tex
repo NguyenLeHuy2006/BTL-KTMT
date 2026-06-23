@@ -1,0 +1,26 @@
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{graphics/test-results.png}
+  \caption{Kết quả kiểm thử chương trình}
+\end{figure}
+Chương trình được kiểm thử trên phần mềm MARS MIPS 4.5. Quá trình kiểm thử diễn ra như sau:
+
+\begin{enumerate}
+    \item \textbf{Chuẩn bị dữ liệu:} Tạo file \texttt{INT2.BIN} theo chuẩn nhị phân chứa 2 số nguyên 32-bit (8 bytes). Các kịch bản kiểm thử bao gồm:
+    \begin{itemize}
+        \item Cả hai số đều dương (VD: $a = 15, b = 10$).
+        \item Một số âm, một số dương (VD: $a = -250, b = 4$).
+        \item Cả hai số đều âm (VD: $a = -100, b = -5$).
+        \item Trường hợp biên: Nhân với 0, nhân với 1, và nhân hai số lớn để kiểm tra tràn số (trường hợp kết quả vượt 32-bit và chiếm cả 32-bit cao).
+    \end{itemize}
+    
+    \item \textbf{Thực thi và Xuất kết quả:} 
+    Chương trình đọc thành công giá trị từ file và in ra console. Thông tin in ra màn hình để kiểm tra đã đáp ứng đúng yêu cầu của bộ test, định dạng hiển thị như sau:
+    \begin{verbatim}
+    a: <giá trị a đọc từ file>
+    b: <giá trị b đọc từ file>
+    Result: <Kết quả của phép nhân>
+    \end{verbatim}
+
+    \item \textbf{Nhận xét:} Dựa trên đối chiếu với kết quả tính toán tay và máy tính thập phân, thuật toán Shift-and-Add cho số nguyên có dấu hoạt động chính xác tuyệt đối. Các trường hợp sinh ra số âm lớn đều được đưa về chuẩn bù 2 chính xác, không xảy ra sai lệch về bit mang dấu.
+\end{enumerate}

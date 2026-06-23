@@ -1,0 +1,58 @@
+\subsection{Đề tài}
+\noindent\textbf{Đề 9.}Nhân 2 số nguyên 32 bit có dấu.
+
+\noindent Viết chương trình hiện thực giải thuật nhân số nguyên trong textbook (hình 3.4 hoặc 3.5), áp dụng cho số có dấu và in kết quả số nguyên 64 bit. Dữ liệu đầu vào đọc từ file lưu trữ dạng nhị phân trên đĩa \textbf{INT2.BIN} (2 trị x 4 bytes = 8 bytes).
+
+\subsection{Yêu cầu}
+\begin{itemize}
+  \item Số đề = ((Số nhóm + 6) \% 9) + 1.
+  \item Chương trình viết và chạy trên MARS MIPS 4.5.
+  \item Code
+  \begin{itemize}
+    \item Code style phải rõ ràng, có chú thích.
+    \item Phải có gọi hàm.
+    \item In thông tin ra màn hình để kiểm tra.
+  \end{itemize}
+  \item Nội dung báo cáo:
+  \begin{itemize}
+    \item Trình bày giải pháp hiện thực.
+    \item Giải thuật (nếu có).
+    \item Thống kê số lệnh, loại lệnh (instruction type) sử dụng trong chương trình.
+    \item Tính thời gian chạy của chương trình (CR=1GHz).
+    \item Kết quả kiểm thử.
+  \end{itemize}
+  \item Nộp báo cáo:
+  \begin{itemize}
+    \item File báo cáo (không source code) định dạng .PDF (Bc\_nhom\#\#\#.pdf).
+    \item File mã nguồn (Mn\_\#\#\#.asm).
+    \item File dữ liệu vào, file macro (nếu có).
+  \end{itemize}
+\end{itemize}
+\subsection{Yêu cầu đề bài}
+Theo phân công, nhóm thực hiện Đề 9: Nhân 2 số nguyên 32 bit có dấu. 
+
+Yêu cầu cụ thể của đề bài bao gồm:
+\begin{itemize}
+    \item Viết chương trình hiện thực giải thuật nhân số nguyên trong textbook (hình 3.4 hoặc 3.5), áp dụng cho số có dấu và in kết quả số nguyên 64 bit.
+    \item Dữ liệu đầu vào đọc từ file lưu trữ dạng nhị phân trên đĩa mang tên \texttt{INT2.BIN} (gồm 2 trị x 4 bytes = 8 bytes).
+\end{itemize}
+
+\subsection{Giải pháp hiện thực và Giải thuật}
+Chương trình sử dụng thuật toán nhân \textbf{Shift-and-Add} (Dịch và Cộng) mở rộng cho phép nhân số có dấu dựa trên thuật toán cốt lõi từ textbook. Các bước thực hiện cụ thể trong file mã nguồn như sau:
+
+\begin{enumerate}
+    \item \textbf{Xử lý dấu:} Xác định dấu của tích số bằng cách thực hiện phép XOR giữa hai bit dấu của số bị nhân ($a$) và số nhân ($b$). Sau đó, chuyển $a$ và $b$ về trị tuyệt đối ($|a|, |b|$) để thực hiện phép nhân không dấu.
+    \item \textbf{Khởi tạo:} 
+    \begin{itemize}
+        \item Số bị nhân (Multiplicand) được mở rộng lên 64-bit: phần 32-bit thấp chứa $|a|$, phần 32-bit cao bằng 0.
+        \item Số nhân (Multiplier) chứa $|b|$.
+        \item Tích số (Product) 64-bit khởi tạo bằng 0.
+    \end{itemize}
+    \item \textbf{Vòng lặp (32 lần):}
+    \begin{itemize}
+        \item Kiểm tra bit LSB (bit thấp nhất) của số nhân. Nếu bằng 1, tiến hành cộng số bị nhân 64-bit vào Tích số 64-bit (có lưu ý xử lý bit carry - cờ nhớ giữa 32-bit thấp và cao).
+        \item Dịch trái số bị nhân 64-bit sang trái 1 bit.
+        \item Dịch phải không dấu số nhân sang phải 1 bit.
+    \end{itemize}
+    \item \textbf{Áp dụng dấu kết quả:} Nếu cờ dấu xác định ở bước 1 là âm, thực hiện đảo bit (lấy bù 1) toàn bộ Tích số 64-bit và cộng thêm 1 (bù 2) để ra kết quả âm chuẩn xác.
+\end{enumerate}
